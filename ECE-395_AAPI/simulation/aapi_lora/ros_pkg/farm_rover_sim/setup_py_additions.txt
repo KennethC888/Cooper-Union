@@ -1,0 +1,10 @@
+Open  ~/AAPI/farm_simulation/farm_ws/src/farm_rover_sim/setup.py  and add these two
+lines inside  entry_points={'console_scripts': [ ... ]}  (keep your existing entries):
+
+            'lora_bridge_node = farm_rover_sim.lora_bridge_node:main',
+            'base_bridge_node = farm_rover_sim.base_bridge_node:main',
+
+Launch files are only installed if setup.py's data_files has a launch entry.
+If it doesn't already, add this to data_files (and `import os` / `from glob import glob` at the top):
+
+        (os.path.join('share', package_name, 'launch'), glob('launch/*.py')),

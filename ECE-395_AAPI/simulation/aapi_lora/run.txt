@@ -1,0 +1,27 @@
+You need the same three terminals, started in the same order. The virtual link has to be running first.
+
+Terminal 1: virtual radio link
+
+bash
+cd ~/AAPI/simulation/aapi_lora
+bash tools/loopback_test.sh 0.3
+
+Wait for “fake modem running”, and leave it open.
+
+Terminal 2: base station
+
+bash
+cd ~/AAPI/farm_simulation/farm_ws
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+ros2 launch farm_rover_sim base_lora.launch.py port:=/tmp/base_laptop
+
+Wait for Base bridge listening.
+
+Terminal 3: rover
+
+bash
+cd ~/AAPI/farm_simulation/farm_ws
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+ros2 launch farm_rover_sim rover_lora.launch.py port:=/tmp/rover_pi
